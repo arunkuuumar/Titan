@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Secret — A Layman's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9973a;
+  --gold-light:#e8c97e;
+  --gold-pale:#f5ecd4;
+  --deep:#0d0a05;
+  --dark:#1a1508;
+  --mid:#2e2410;
+  --warm:#3d3018;
+  --amber:#8c6a1e;
+  --ink:#f0e8d8;
+  --muted:rgba(240,232,216,0.5);
+  --faint:rgba(240,232,216,0.15);
+  --ff-display:'Cormorant Garamond',Georgia,serif;
+  --ff-body:'Outfit',sans-serif;
+  --ff-italic:'Libre Baskerville',serif;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--deep);
+  color:var(--ink);
+  font-family:var(--ff-body);
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* Stars bg */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(201,151,58,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(201,151,58,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(26,21,8,1) 0%, rgba(13,10,5,1) 100%);
+  pointer-events:none;z-index:0;
+}
+
+/* Noise overlay */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ── CURSOR ── */
+body{cursor:none}
+#cur{
+  position:fixed;width:8px;height:8px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,opacity .25s;
+  mix-blend-mode:screen;
+}
+#cur.big{width:48px;height:48px;opacity:.3}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 60px;
+  background:rgba(13,10,5,.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,151,58,.12);
+}
+.nav-brand{
+  font-family:var(--ff-display);
+  font-size:18px;font-weight:600;
+  color:var(--gold);letter-spacing:.05em;
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:12px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-badge{
+  font-size:11px;color:var(--amber);
+  border:1px solid rgba(201,151,58,.3);
+  padding:4px 12px;letter-spacing:.08em;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 40px 80px;
+  position:relative;z-index:1;
+}
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(201,151,58,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+  display:flex;align-items:center;gap:16px;
+}
+.hero-eyebrow span{display:block;width:40px;height:1px;background:var(--gold)}
+.hero-title{
+  font-family:var(--ff-display);
+  font-size:clamp(72px,12vw,160px);
+  font-weight:300;line-height:.9;
+  letter-spacing:-.02em;
+  margin-bottom:8px;
+}
+.hero-title em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-family:var(--ff-display);
+  font-size:clamp(16px,2vw,22px);
+  font-weight:300;font-style:italic;
+  color:var(--muted);margin-bottom:48px;
+  letter-spacing:.08em;
+}
+.hero-desc{
+  max-width:560px;font-size:16px;
+  color:rgba(240,232,216,.6);line-height:1.8;
+  margin-bottom:64px;
+}
+.hero-scroll{
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--amber);text-decoration:none;
+}
+.hero-scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.1)}}
+
+/* ── SHARED ── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 60px}
+.section-tag{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:20px;
+  display:flex;align-items:center;gap:14px;
+}
+.section-tag::before{content:'';display:block;width:24px;height:1px;background:var(--amber)}
+section{padding:120px 0;position:relative;z-index:1}
+
+/* ── WHAT IS IT ── */
+.what-section{border-top:1px solid var(--faint)}
+.what-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:100px;align-items:center;
+}
+.what-title{
+  font-family:var(--ff-display);
+  font-size:clamp(40px,5vw,70px);
+  font-weight:300;line-height:1;
+  margin-bottom:24px;
+}
+.what-title em{font-style:italic;color:var(--gold)}
+.what-body{font-size:15px;color:rgba(240,232,216,.65);line-height:1.9;margin-bottom:28px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.25);
+  padding:8px 18px;font-size:13px;color:var(--gold-light);
+  margin:0 8px 8px 0;
+}
+.what-visual{
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.orbit-container{
+  width:320px;height:320px;
+  position:relative;display:flex;
+  align-items:center;justify-content:center;
+}
+.orbit-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(201,151,58,.15);
+}
+.orbit-ring:nth-child(1){width:100%;height:100%}
+.orbit-ring:nth-child(2){width:70%;height:70%;border-color:rgba(201,151,58,.22)}
+.orbit-ring:nth-child(3){width:40%;height:40%;border-color:rgba(201,151,58,.35)}
+.orbit-center{
+  width:80px;height:80px;
+  background:radial-gradient(circle,var(--gold) 0%,var(--amber) 100%);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-display);
+  font-size:28px;font-weight:600;color:var(--deep);
+  position:relative;z-index:2;
+  box-shadow:0 0 40px rgba(201,151,58,.4);
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(201,151,58,.4)}50%{box-shadow:0 0 80px rgba(201,151,58,.7)}}
+.orbit-dot{
+  position:absolute;width:8px;height:8px;
+  background:var(--gold);border-radius:50%;
+  box-shadow:0 0 10px var(--gold);
+}
+
+/* ── CHAPTERS ── */
+.chapters-section{background:rgba(26,21,8,.4)}
+.chapters-header{text-align:center;margin-bottom:80px}
+.chapters-title{
+  font-family:var(--ff-display);
+  font-size:clamp(36px,4vw,60px);
+  font-weight:300;line-height:1;margin-bottom:16px;
+}
+.chapters-title em{font-style:italic;color:var(--gold)}
+.chapters-intro{
+  font-size:15px;color:var(--muted);
+  max-width:560px;margin:0 auto;line-height:1.8;
+}
+.chapters-list{display:flex;flex-direction:column;gap:2px}
+.chapter-item{
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--faint);
+  padding:40px 48px;
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  gap:32px;align-items:start;
+  transition:background .3s,border-color .3s,transform .25s;
+  cursor:default;
+}
+.chapter-item:hover{
+  background:rgba(201,151,58,.05);
+  border-color:rgba(201,151,58,.2);
+  transform:translateX(8px);
+}
+.ch-num{
+  font-family:var(--ff-display);
+  font-size:52px;font-weight:300;
+  color:rgba(201,151,58,.2);
+  line-height:1;
+  transition:color .3s;
+}
+.chapter-item:hover .ch-num{color:var(--gold)}
+.ch-content{}
+.ch-tag{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:10px;
+}
+.ch-title{
+  font-family:var(--ff-display);
+  font-size:24px;font-weight:600;
+  margin-bottom:12px;line-height:1.2;
+}
+.ch-body{font-size:14px;color:var(--muted);line-height:1.75;max-width:680px}
+.ch-points{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.ch-point{
+  font-size:12px;color:rgba(201,151,58,.8);
+  background:rgba(201,151,58,.08);
+  border:1px solid rgba(201,151,58,.15);
+  padding:4px 12px;
+}
+.ch-arrow{
+  font-size:20px;color:rgba(201,151,58,.2);
+  align-self:center;
+  transition:color .3s,transform .3s;
+}
+.chapter-item:hover .ch-arrow{color:var(--gold);transform:translateX(4px)}
+
+/* ── THE 3 STEPS ── */
+.steps-section{overflow:hidden}
+.steps-header{text-align:center;margin-bottom:80px}
+.steps-big-title{
+  font-family:var(--ff-display);
+  font-size:clamp(40px,5vw,72px);
+  font-weight:300;line-height:1;margin-bottom:16px;
+}
+.steps-big-title em{font-style:italic;color:var(--gold)}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.step-card{
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--faint);
+  padding:56px 40px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.step-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.step-card:nth-child(1)::before{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.step-card:nth-child(2)::before{background:linear-gradient(90deg,var(--amber),var(--gold))}
+.step-card:nth-child(3)::before{background:linear-gradient(90deg,var(--gold-light),var(--amber))}
+.step-card:hover{background:rgba(201,151,58,.04)}
+.step-bg-num{
+  position:absolute;bottom:-20px;right:-10px;
+  font-family:var(--ff-display);
+  font-size:140px;font-weight:700;
+  color:rgba(201,151,58,.04);
+  line-height:1;pointer-events:none;user-select:none;
+}
+.step-icon{
+  width:52px;height:52px;
+  border:1px solid rgba(201,151,58,.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-display);
+  font-size:20px;font-weight:600;color:var(--gold);
+  margin-bottom:28px;
+}
+.step-verb{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:12px;
+}
+.step-title{
+  font-family:var(--ff-display);
+  font-size:32px;font-weight:600;
+  color:var(--gold-light);line-height:1;
+  margin-bottom:20px;
+}
+.step-body{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px}
+.step-example{
+  background:rgba(201,151,58,.08);
+  border-left:2px solid var(--gold);
+  padding:16px 20px;
+  font-size:13px;color:rgba(240,232,216,.7);
+  line-height:1.7;font-style:italic;
+}
+
+/* ── QUOTES ── */
+.quotes-section{
+  background:linear-gradient(135deg,rgba(201,151,58,.06) 0%,rgba(13,10,5,1) 50%,rgba(201,151,58,.04) 100%);
+  border-top:1px solid var(--faint);
+  border-bottom:1px solid var(--faint);
+}
+.quotes-header{text-align:center;margin-bottom:64px}
+.quotes-title{
+  font-family:var(--ff-display);
+  font-size:clamp(32px,4vw,52px);font-weight:300;
+  margin-bottom:12px;
+}
+.quotes-title em{font-style:italic;color:var(--gold)}
+.quotes-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:2px;
+}
+.quote-card{
+  background:rgba(255,255,255,.02);
+  padding:52px 48px;
+  border:1px solid var(--faint);
+  position:relative;
+  transition:border-color .3s,background .3s;
+}
+.quote-card:hover{border-color:rgba(201,151,58,.2);background:rgba(201,151,58,.03)}
+.quote-card.featured{
+  grid-column:span 2;
+  background:rgba(201,151,58,.06);
+  border-color:rgba(201,151,58,.2);
+  text-align:center;padding:72px 80px;
+}
+.quote-mark{
+  font-family:var(--ff-display);
+  font-size:80px;font-weight:700;
+  color:rgba(201,151,58,.15);
+  line-height:.6;margin-bottom:16px;
+  display:block;
+}
+.quote-card.featured .quote-mark{font-size:120px}
+.quote-text{
+  font-family:var(--ff-display);
+  font-size:20px;font-weight:400;font-style:italic;
+  line-height:1.6;color:var(--ink);margin-bottom:20px;
+}
+.quote-card.featured .quote-text{font-size:30px;max-width:800px;margin:0 auto 24px}
+.quote-src{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--amber);
+}
+.quote-context{
+  font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;
+}
+
+/* ── KEY CONCEPTS ── */
+.concepts-section{}
+.concepts-header{margin-bottom:72px}
+.concepts-title{
+  font-family:var(--ff-display);
+  font-size:clamp(36px,4vw,60px);
+  font-weight:300;line-height:1;margin-bottom:12px;
+}
+.concepts-title em{font-style:italic;color:var(--gold)}
+.concepts-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.concept-card{
+  padding:44px 36px;
+  border:1px solid var(--faint);
+  background:rgba(255,255,255,.015);
+  transition:background .3s,transform .3s;
+}
+.concept-card:hover{background:rgba(201,151,58,.05);transform:translateY(-6px)}
+.concept-icon-ring{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(201,151,58,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:20px;color:var(--gold);
+}
+.concept-title{
+  font-family:var(--ff-display);
+  font-size:20px;font-weight:600;
+  margin-bottom:10px;line-height:1.2;
+}
+.concept-body{font-size:13px;color:var(--muted);line-height:1.75}
+.concept-example{
+  margin-top:16px;
+  font-size:12px;color:var(--gold);
+  font-style:italic;
+  padding-top:16px;
+  border-top:1px solid var(--faint);
+}
+
+/* ── USE CASES ── */
+.usecases-section{background:rgba(26,21,8,.5)}
+.uc-header{margin-bottom:72px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.uc-title{
+  font-family:var(--ff-display);
+  font-size:clamp(36px,4vw,60px);font-weight:300;line-height:1;
+}
+.uc-title em{font-style:italic;color:var(--gold)}
+.uc-intro{font-size:15px;color:var(--muted);line-height:1.8;padding-top:8px}
+.uc-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+}
+.uc-card{
+  padding:48px 40px;
+  border:1px solid var(--faint);
+  background:rgba(255,255,255,.02);
+  display:flex;flex-direction:column;
+  transition:background .3s,border-color .3s;
+}
+.uc-card:hover{background:rgba(201,151,58,.05);border-color:rgba(201,151,58,.2)}
+.uc-card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:64px 56px}
+.uc-num{
+  font-family:var(--ff-display);font-size:13px;font-weight:600;
+  color:var(--amber);margin-bottom:20px;
+  letter-spacing:.08em;
+}
+.uc-scenario{
+  font-family:var(--ff-display);
+  font-size:22px;font-weight:600;
+  margin-bottom:12px;line-height:1.2;
+}
+.uc-problem{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.7}
+.uc-divider{width:32px;height:1px;background:var(--gold);margin-bottom:20px}
+.uc-apply-label{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:10px;
+}
+.uc-apply{font-size:14px;color:rgba(240,232,216,.75);line-height:1.75;flex:1}
+.uc-result{
+  margin-top:20px;
+  font-size:12px;font-style:italic;
+  color:var(--gold-light);
+  padding:12px 16px;
+  background:rgba(201,151,58,.08);
+  border-left:2px solid var(--gold);
+}
+
+/* ── IMPORTANT POINTS ── */
+.important-section{
+  background:var(--deep);
+  border-top:1px solid var(--faint);
+}
+.important-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:start;
+}
+.important-left{}
+.important-title{
+  font-family:var(--ff-display);
+  font-size:clamp(36px,4vw,58px);font-weight:300;
+  line-height:1;margin-bottom:32px;
+}
+.important-title em{font-style:italic;color:var(--gold)}
+.important-note{
+  font-size:14px;color:var(--muted);
+  line-height:1.8;
+  background:rgba(201,151,58,.06);
+  border:1px solid rgba(201,151,58,.12);
+  padding:24px 28px;
+}
+.important-note strong{color:var(--gold-light);font-weight:500;display:block;margin-bottom:6px}
+.important-right{}
+.imp-point{
+  display:flex;gap:20px;
+  padding:24px 0;
+  border-bottom:1px solid var(--faint);
+  align-items:flex-start;
+  transition:padding-left .3s;
+}
+.imp-point:hover{padding-left:10px}
+.imp-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;margin-top:8px;
+  box-shadow:0 0 8px var(--gold);
+}
+.imp-text{font-size:14px;color:rgba(240,232,216,.7);line-height:1.75}
+.imp-text strong{color:var(--ink);font-weight:500;display:block;margin-bottom:4px}
+
+/* ── REALITY CHECK ── */
+.reality-section{
+  background:rgba(26,21,8,.7);
+  border-top:1px solid var(--faint);
+}
+.reality-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.reality-title{
+  font-family:var(--ff-display);
+  font-size:clamp(32px,3.5vw,52px);font-weight:300;
+  line-height:1;margin-bottom:24px;
+}
+.reality-title em{font-style:italic;color:var(--gold)}
+.reality-body{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:20px}
+.reality-grid{display:flex;flex-direction:column;gap:16px}
+.reality-card{
+  background:rgba(255,255,255,.025);border:1px solid var(--faint);
+  padding:24px 28px;display:flex;gap:16px;align-items:flex-start;
+}
+.rc-icon{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.rc-icon.yes{background:rgba(100,180,100,.15);color:#6db46d}
+.rc-icon.no{background:rgba(200,80,80,.15);color:#c85050}
+.rc-text{font-size:13px;color:rgba(240,232,216,.65);line-height:1.7}
+.rc-text strong{color:var(--ink);font-weight:500;display:block;margin-bottom:4px}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--deep);
+  border-top:1px solid var(--faint);
+  padding:52px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-brand{
+  font-family:var(--ff-display);
+  font-size:18px;color:var(--gold);font-weight:600;
+}
+.footer-note{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.hero>*{opacity:0;animation:fadeUp .8s ease forwards}
+.hero>*:nth-child(1){animation-delay:.1s}
+.hero>*:nth-child(2){animation-delay:.25s}
+.hero>*:nth-child(3){animation-delay:.4s}
+.hero>*:nth-child(4){animation-delay:.55s}
+.hero>*:nth-child(5){animation-delay:.7s}
+.hero>*:nth-child(6){animation-delay:.85s}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .wrap{padding:0 24px}
+  .nav-links{display:none}
+  .what-grid,.steps-grid,.uc-grid,.important-grid,.reality-inner,.uc-header,.concepts-grid,.quotes-grid{grid-template-columns:1fr}
+  .uc-card.wide,.quote-card.featured{grid-column:span 1;grid-template-columns:1fr}
+  .chapter-item{grid-template-columns:60px 1fr}
+  .ch-arrow{display:none}
+  footer{flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">✦ The Secret</a>
+  <ul class="nav-links">
+    <li><a href="#chapters">Chapters</a></li>
+    <li><a href="#steps">3 Steps</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+    <li><a href="#usecases">Use Cases</a></li>
+  </ul>
+  <span class="nav-badge">Rhonda Byrne · 2006</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow"><span></span>A Layman's Complete Guide<span></span></p>
+  <h1 class="hero-title"><em>The Secret</em></h1>
+  <p class="hero-sub">by Rhonda Byrne — Decoded Simply</p>
+  <p class="hero-desc">Everything that's coming into your life — you are attracting into it. This is the core idea of one of the world's most widely read self-help books. Here's every key idea, chapter, and lesson, explained in plain language.</p>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Explore Below
+  </div>
+</div>
+
+<!-- WHAT IS IT -->
+<section class="what-section" id="what">
+  <div class="wrap">
+    <div class="what-grid">
+      <div class="reveal">
+        <p class="section-tag">The Core Idea</p>
+        <h2 class="what-title">What is<br><em>The Secret?</em></h2>
+        <p class="what-body">The Secret is simply this: <strong style="color:var(--gold-light)">the Law of Attraction</strong> — the idea that your thoughts are like magnets. Positive thoughts attract positive things. Negative thoughts attract negative things. What you focus on, you get more of.</p>
+        <p class="what-body">Think of it like a radio. Your thoughts broadcast a frequency. The universe responds to that frequency and delivers matching experiences back to you. You don't have to understand how — just like you don't understand how a radio works to use it.</p>
+        <p class="what-body">The book argues this "Secret" was known by the greatest thinkers in history — Einstein, Plato, Newton, Shakespeare, Lincoln — but hidden from ordinary people. Byrne claims to have rediscovered it and wants to share it with the world.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+          <span class="pill">✦ Law of Attraction</span>
+          <span class="pill">✦ Thoughts become things</span>
+          <span class="pill">✦ Like attracts like</span>
+          <span class="pill">✦ Mind over matter</span>
+        </div>
+      </div>
+      <div class="what-visual reveal" style="transition-delay:.2s">
+        <div class="orbit-container">
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring"></div>
+          <div class="orbit-center">✦</div>
+          <div class="orbit-dot" style="top:10%;left:50%;transform:translateX(-50%)"></div>
+          <div class="orbit-dot" style="bottom:8%;right:15%"></div>
+          <div class="orbit-dot" style="top:50%;left:5%;transform:translateY(-50%)"></div>
+          <div class="orbit-dot" style="top:25%;right:8%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="chapters-section" id="chapters">
+  <div class="wrap">
+    <div class="chapters-header reveal">
+      <p class="section-tag">All Chapters Explained</p>
+      <h2 class="chapters-title">The Book,<br><em>Chapter by Chapter</em></h2>
+      <p class="chapters-intro">Each chapter builds on the last. Here's what every section teaches — in plain, simple language.</p>
+    </div>
+    <div class="chapters-list">
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">01</div>
+        <div class="ch-content">
+          <p class="ch-tag">Introduction</p>
+          <h3 class="ch-title">The Secret Revealed</h3>
+          <p class="ch-body">The author introduces the "Secret" — the Law of Attraction — and claims it's the most powerful law in the universe. She says thoughts are things: they have a real frequency and magnetic power. Whatever you think about consistently, you attract into your life. This chapter sets up the entire framework: your mind is not passive, it is constantly broadcasting signals that pull matching experiences toward you.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Thoughts are magnetic</span>
+            <span class="ch-point">✦ Like attracts like</span>
+            <span class="ch-point">✦ The universe responds to frequency</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">02</div>
+        <div class="ch-content">
+          <p class="ch-tag">The Mechanism</p>
+          <h3 class="ch-title">The Secret Made Simple</h3>
+          <p class="ch-body">Byrne simplifies the concept: your mind is like a transmission tower, broadcasting thought-frequencies into the universe. The universe then brings back experiences matching that frequency. Positive feelings = positive frequency = positive results. Negative feelings = negative frequency = negative results. Importantly, the universe doesn't hear the word "no" — thinking "I don't want debt" actually broadcasts "debt" and brings more of it.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Emotions are your compass</span>
+            <span class="ch-point">✦ Universe can't process "no"</span>
+            <span class="ch-point">✦ Focus on what you want, not what you fear</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">03</div>
+        <div class="ch-content">
+          <p class="ch-tag">Core Process</p>
+          <h3 class="ch-title">How to Use The Secret</h3>
+          <p class="ch-body">This chapter introduces the three-step process that is the practical heart of the entire book: Ask, Believe, Receive. Ask the universe clearly for what you want. Believe it is already yours — feel and act as if it's done. Receive it with gratitude when it arrives (or even before). This is not wishful daydreaming — Byrne insists you must genuinely feel the emotion of already having the thing you want.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Ask once, clearly</span>
+            <span class="ch-point">✦ Believe it's already done</span>
+            <span class="ch-point">✦ Feel the emotion NOW</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">04</div>
+        <div class="ch-content">
+          <p class="ch-tag">Powerful Practice</p>
+          <h3 class="ch-title">Powerful Processes</h3>
+          <p class="ch-body">Several practical techniques are introduced here. Visualisation: spend time each day vividly imagining your desired outcome as if it's real — see it, feel it, smell it. A Vision Board: a physical collection of images representing what you want, placed somewhere you'll see it daily. Gratitude journaling: writing down things you're grateful for raises your emotional frequency and attracts more good things. Acting "as if" — carrying yourself like the person who already has what they desire.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Visualisation</span>
+            <span class="ch-point">✦ Vision boards</span>
+            <span class="ch-point">✦ Gratitude journaling</span>
+            <span class="ch-point">✦ Act "as if"</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">05</div>
+        <div class="ch-content">
+          <p class="ch-tag">Inner State</p>
+          <h3 class="ch-title">The Secret to Money</h3>
+          <p class="ch-body">Wealth isn't created by hard work alone — it begins in the mind. If you feel poor, you attract poverty. If you feel abundant and grateful for what you have — even a little — you attract more abundance. Byrne says the key to attracting money is to STOP thinking about the lack of it. Instead, imagine yourself as already wealthy. She suggests writing a cheque to yourself for the amount you want and looking at it daily, feeling the reality of it.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Scarcity mindset repels money</span>
+            <span class="ch-point">✦ Gratitude for what you have attracts more</span>
+            <span class="ch-point">✦ Feel abundant NOW</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">06</div>
+        <div class="ch-content">
+          <p class="ch-tag">Relationships</p>
+          <h3 class="ch-title">The Secret to Relationships</h3>
+          <p class="ch-body">You attract relationships that match your own emotional state. If you focus on what's wrong with your partner, you see — and create — more of those faults. If you focus on what's good, you attract more good. To attract the right relationship: become the person you want to meet. Write a list of every quality you want in a partner. Love yourself first. The chapter also notes you cannot change others through the Secret — only influence by changing your own energy.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Become who you want to attract</span>
+            <span class="ch-point">✦ Focus on positives in others</span>
+            <span class="ch-point">✦ Self-love is magnetic</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">07</div>
+        <div class="ch-content">
+          <p class="ch-tag">Wellness</p>
+          <h3 class="ch-title">The Secret to Health</h3>
+          <p class="ch-body">The mind-body connection is central here. The book claims that illness can be caused by sustained negative thought, and healed through positive thought and belief. "The placebo effect is the Secret in action." Byrne cites examples of people who visualised themselves well and recovered from serious illness. She cautions against talking about sickness or focusing on symptoms — and advocates "seeing" your body as perfectly healthy even when it isn't. This is one of the most debated chapters.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Mind influences body</span>
+            <span class="ch-point">✦ Don't dwell on symptoms</span>
+            <span class="ch-point">✦ Visualise perfect health</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">08</div>
+        <div class="ch-content">
+          <p class="ch-tag">Big Picture</p>
+          <h3 class="ch-title">The Secret to the World</h3>
+          <p class="ch-body">What happens when large groups of people think negatively? Wars, economic crises, environmental disasters. Byrne argues that collective thought shapes collective reality. But she also offers hope: even a small group of people thinking positive, peaceful thoughts can shift the world's frequency. She points to studies (like the Maharishi Effect) where meditation groups reportedly lowered crime rates. The message: changing the world starts with changing your own thoughts.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Collective thoughts shape society</span>
+            <span class="ch-point">✦ Don't focus on problems — visualise solutions</span>
+            <span class="ch-point">✦ One person can shift the field</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">09</div>
+        <div class="ch-content">
+          <p class="ch-tag">Identity</p>
+          <h3 class="ch-title">The Secret to You</h3>
+          <p class="ch-body">You are not just a body — you are an energy being, a creator. You are part of the universe, not separate from it. Byrne draws on quantum physics concepts (loosely), suggesting consciousness creates reality. The most important insight: you have the power to create your own experience. You are not a victim of circumstances — you are the cause of them. This chapter is a call to take radical personal responsibility for everything in your life.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ You are pure energy</span>
+            <span class="ch-point">✦ You create your own reality</span>
+            <span class="ch-point">✦ No victims — only creators</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+      <div class="chapter-item reveal">
+        <div class="ch-num">10</div>
+        <div class="ch-content">
+          <p class="ch-tag">Final Chapter</p>
+          <h3 class="ch-title">The Secret to Life</h3>
+          <p class="ch-body">The final chapter ties everything together. Life is meant to be joyful. Joy is your purpose. Your emotions are your guidance system — joy means you're on track, misery means you've drifted. The ultimate message: you have the ability to create anything you want. The Secret isn't just a technique — it's a way of living. Start every day with gratitude, end every day with gratitude, and consciously choose your thoughts as you would choose your clothes.</p>
+          <div class="ch-points">
+            <span class="ch-point">✦ Joy is your default state</span>
+            <span class="ch-point">✦ Emotions are your GPS</span>
+            <span class="ch-point">✦ Gratitude unlocks everything</span>
+          </div>
+        </div>
+        <div class="ch-arrow">→</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="steps-section" id="steps">
+  <div class="wrap">
+    <div class="steps-header reveal">
+      <p class="section-tag">The Core Method</p>
+      <h2 class="steps-big-title">The Three Steps<br><em>Anyone Can Use</em></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-bg-num">1</div>
+        <div class="step-icon">I</div>
+        <p class="step-verb">Step One</p>
+        <h3 class="step-title">Ask</h3>
+        <p class="step-body">Get clear on exactly what you want. Not vague wishes — specific desires. Write it down. Say it out loud. The universe needs clarity. You only need to ask once. Asking repeatedly implies doubt that it's coming.</p>
+        <div class="step-example">Like placing an order at a restaurant — you tell the waiter what you want, then trust the kitchen. You don't keep running back to the kitchen to check on it.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.12s">
+        <div class="step-bg-num">2</div>
+        <div class="step-icon">II</div>
+        <p class="step-verb">Step Two</p>
+        <h3 class="step-title">Believe</h3>
+        <p class="step-body">Act, think, and feel as if you already have what you want. This is the hardest step. You must genuinely feel the emotion of having it — not fake it, but find the actual feeling of certainty and gratitude.</p>
+        <div class="step-example">If you want a new job, start dressing as if you already have it. Update your mindset as if you're already in that role. Feel the pride and purpose of it now.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.24s">
+        <div class="step-bg-num">3</div>
+        <div class="step-icon">III</div>
+        <p class="step-verb">Step Three</p>
+        <h3 class="step-title">Receive</h3>
+        <p class="step-body">Feel good now. Be open to unexpected paths. The universe may not deliver what you want in the exact way you expected — it might come through a person, a chance encounter, or an idea. Be alert, be open, say yes.</p>
+        <div class="step-example">You asked for more money — then a friend randomly calls with a business opportunity. That's not coincidence. That's the universe delivering. Recognise it and act.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes-section" id="quotes">
+  <div class="wrap">
+    <div class="quotes-header reveal">
+      <p class="section-tag">Motivational Wisdom</p>
+      <h2 class="quotes-title">Key Quotes from<br><em>The Secret</em></h2>
+    </div>
+    <div class="quotes-grid">
+      <div class="quote-card featured reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">You are the most powerful transmission tower in the universe. Your thoughts are broadcasting a frequency right now — and the universe is faithfully returning experiences that match it.</p>
+        <p class="quote-src">Rhonda Byrne — The Secret</p>
+        <p class="quote-context">The central metaphor of the book: your mind is not passive. It is constantly transmitting and the universe is always listening.</p>
+      </div>
+      <div class="quote-card reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Whatever you think about and thank about, you bring about.</p>
+        <p class="quote-src">John Demartini, featured in The Secret</p>
+        <p class="quote-context">Gratitude amplifies the Law of Attraction — combining clear thought with genuine appreciation is described as one of the most powerful combinations possible.</p>
+      </div>
+      <div class="quote-card reveal" style="transition-delay:.12s">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Your life right now is a reflection of your past thoughts. Including all the great things — and all the things you consider not so great.</p>
+        <p class="quote-src">Rhonda Byrne — The Secret</p>
+        <p class="quote-context">A call to radical personal responsibility. Nothing in your life is random — it was all drawn in by the quality of your consistent thoughts.</p>
+      </div>
+      <div class="quote-card reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Decide what you want. Believe you can have it. Believe you deserve it. Believe it's possible for you.</p>
+        <p class="quote-src">Jack Canfield, featured in The Secret</p>
+        <p class="quote-context">Belief in your own worthiness is presented as just as important as the clarity of your desire. Many people block abundance by secretly believing they don't deserve it.</p>
+      </div>
+      <div class="quote-card reveal" style="transition-delay:.12s">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">The feeling of love is the highest frequency you can emit. The greater the love you feel and emit, the greater the power you are harnessing.</p>
+        <p class="quote-src">Rhonda Byrne — The Secret</p>
+        <p class="quote-context">Love — not just romantic love, but appreciation, awe, and gratitude — is described as the most powerful "frequency" you can broadcast to the universe.</p>
+      </div>
+      <div class="quote-card reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">You are the designer of your destiny. You are the author. You write the story. The pen is in your hand and the outcome is whatever you choose.</p>
+        <p class="quote-src">Lisa Nichols, featured in The Secret</p>
+        <p class="quote-context">A direct rebuttal to the idea that life "happens to you." The book's message throughout is that you are always the author, never the character.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY CONCEPTS -->
+<section id="concepts">
+  <div class="wrap">
+    <div class="concepts-header reveal">
+      <p class="section-tag">Important Points</p>
+      <h2 class="concepts-title">Key Concepts<br><em>Explained Simply</em></h2>
+    </div>
+    <div class="concepts-grid">
+      <div class="concept-card reveal">
+        <div class="concept-icon-ring">⚡</div>
+        <h4 class="concept-title">Law of Attraction</h4>
+        <p class="concept-body">The universe's most fundamental law — like attracts like. Positive thoughts attract positive events. Negative thoughts attract negative events. It operates whether you believe in it or not, like gravity.</p>
+        <p class="concept-example">Example: Dreading Monday mornings and always having terrible Mondays. Your dread is the magnet.</p>
+      </div>
+      <div class="concept-card reveal" style="transition-delay:.1s">
+        <div class="concept-icon-ring">🎯</div>
+        <h4 class="concept-title">Frequency & Vibration</h4>
+        <p class="concept-body">Thoughts and feelings emit energy "frequencies." Joy, love, and gratitude are high frequencies. Fear, anger, and guilt are low frequencies. High frequencies attract good outcomes; low ones attract problems.</p>
+        <p class="concept-example">Example: Two people apply for a job. The confident, grateful one "vibrates higher" and gets it.</p>
+      </div>
+      <div class="concept-card reveal" style="transition-delay:.2s">
+        <div class="concept-icon-ring">🙏</div>
+        <h4 class="concept-title">Gratitude</h4>
+        <p class="concept-body">Gratitude is described as a superpower. Being genuinely thankful for what you already have immediately raises your frequency and signals the universe to send more good things. It's the fastest mindset shift available.</p>
+        <p class="concept-example">Example: Instead of "I can't afford that," shift to "I'm grateful for everything I do have."</p>
+      </div>
+      <div class="concept-card reveal">
+        <div class="concept-icon-ring">🔮</div>
+        <h4 class="concept-title">Visualisation</h4>
+        <p class="concept-body">Spending deliberate time each day vividly imagining your desired reality — using all five senses — "tricks" the mind into believing it's real. This changes your frequency and behaviour, which changes your outcomes.</p>
+        <p class="concept-example">Example: Athletes visualise perfect performance before competing. This is the same principle.</p>
+      </div>
+      <div class="concept-card reveal" style="transition-delay:.1s">
+        <div class="concept-icon-ring">💭</div>
+        <h4 class="concept-title">The Emotional Guidance System</h4>
+        <p class="concept-body">Your emotions are like a GPS for your thoughts. If you feel good, you're thinking good-frequency thoughts. If you feel bad, you're on a low frequency. The goal is to choose thoughts that feel better, moment to moment.</p>
+        <p class="concept-example">Example: Can't jump from despair to joy — but you can think a thought that feels "slightly better."</p>
+      </div>
+      <div class="concept-card reveal" style="transition-delay:.2s">
+        <div class="concept-icon-ring">🌊</div>
+        <h4 class="concept-title">Abundance Mindset</h4>
+        <p class="concept-body">Scarcity thinking — "there's not enough," "I can't afford," "I never get lucky" — creates more scarcity. Abundance thinking — focusing on possibility, sufficiency, and generosity — creates more abundance. The switch is internal, not external.</p>
+        <p class="concept-example">Example: Tip generously even when money is tight — it signals abundance consciousness to the universe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="usecases-section" id="usecases">
+  <div class="wrap">
+    <div class="uc-header reveal">
+      <h2 class="uc-title">Real-Life<br><em>Use Cases</em></h2>
+      <p class="uc-intro">How to actually apply these ideas in common life situations — from money worries to relationships to health. Plain, practical examples for ordinary people.</p>
+    </div>
+    <div class="uc-grid">
+
+      <div class="uc-card wide reveal">
+        <div>
+          <p class="uc-num">USE CASE 01</p>
+          <p class="uc-scenario">You're stuck in debt and stressed about money</p>
+          <p class="uc-problem">Every day you open your bank app with dread. You think about bills constantly. You say "I'm broke" as a joke but also as identity.</p>
+          <div class="uc-divider"></div>
+          <p class="uc-apply-label">Apply The Secret</p>
+          <p class="uc-apply">Stop counting what you don't have. Start noticing every small financial positive — a discount, a free coffee, finding ₹20 in a pocket. Write these down. Switch language: "I'm in the process of attracting abundance." Put an image of your financial goal where you can see it. Feel the relief and safety of already being financially secure — even for just 5 minutes each morning.</p>
+        </div>
+        <div>
+          <p class="uc-apply-label" style="margin-top:32px">The Shift</p>
+          <p class="uc-apply">You stop repelling opportunities with anxious energy. You notice more, say yes to more, your confidence in conversations changes — and opportunities appear. This is the mechanism the book describes.</p>
+          <div class="uc-result">Key insight: You can't attract abundance while broadcasting scarcity. The inner shift must come first.</div>
+        </div>
+      </div>
+
+      <div class="uc-card reveal">
+        <p class="uc-num">USE CASE 02</p>
+        <p class="uc-scenario">You want a promotion but feel overlooked</p>
+        <p class="uc-problem">You do good work but feel invisible. You secretly believe "people like me don't get promoted here."</p>
+        <div class="uc-divider"></div>
+        <p class="uc-apply-label">Apply The Secret</p>
+        <p class="uc-apply">Identify and replace the limiting belief. Visualise yourself in the new role — the morning coffee in a new office, the title on an email. Carry yourself with that energy now. Stop complaining about being overlooked; that vibration attracts more of the same.</p>
+        <div class="uc-result">Act as if the promotion is inevitable — not arrogant, but settled and confident.</div>
+      </div>
+
+      <div class="uc-card reveal" style="transition-delay:.12s">
+        <p class="uc-num">USE CASE 03</p>
+        <p class="uc-scenario">Your relationship is in constant conflict</p>
+        <p class="uc-problem">You focus on what your partner does wrong. Every argument confirms your story about them.</p>
+        <div class="uc-divider"></div>
+        <p class="uc-apply-label">Apply The Secret</p>
+        <p class="uc-apply">Make a list of everything you genuinely appreciate about them. Read it daily. What you focus on grows. You cannot change another person directly — but you can change the energy you bring to every interaction. Focus shifts perception, which shifts behaviour.</p>
+        <div class="uc-result">Appreciation, not criticism, is the fastest relationship transformer in this framework.</div>
+      </div>
+
+      <div class="uc-card reveal">
+        <p class="uc-num">USE CASE 04</p>
+        <p class="uc-scenario">You want to lose weight / improve health</p>
+        <p class="uc-problem">You think about your body negatively. "I have bad genes." "I'll never be fit." The self-criticism is constant.</p>
+        <div class="uc-divider"></div>
+        <p class="uc-apply-label">Apply The Secret</p>
+        <p class="uc-apply">Stop saying "I'm trying to lose weight" (which broadcasts "I'm heavy"). Instead visualise your ideal body daily. Love your body as it is right now — the book says gratitude for your current body raises the frequency and makes change easier, not harder.</p>
+        <div class="uc-result">The inner narrative changes first. Behaviour and biology, the book claims, follow the inner state.</div>
+      </div>
+
+      <div class="uc-card reveal" style="transition-delay:.12s">
+        <p class="uc-num">USE CASE 05</p>
+        <p class="uc-scenario">You feel stuck in life with no direction</p>
+        <p class="uc-problem">Days feel grey. You don't know what you want. You're just reacting to whatever happens.</p>
+        <div class="uc-divider"></div>
+        <p class="uc-apply-label">Apply The Secret</p>
+        <p class="uc-apply">Start with gratitude — even for tiny things. This shifts frequency immediately and breaks the grey fog. Then ask: what would feel joyful? Build a vision board. Ask the universe for clarity. The book says joy is your compass — follow what lifts your mood even slightly.</p>
+        <div class="uc-result">Direction follows good feeling. Start with the feeling, not the plan.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- IMPORTANT POINTS -->
+<section class="important-section" id="important">
+  <div class="wrap">
+    <div class="important-grid">
+      <div class="important-left reveal">
+        <p class="section-tag">Critical Takeaways</p>
+        <h2 class="important-title">Most<br><em>Important</em><br>Points</h2>
+        <div style="height:32px"></div>
+        <div class="important-note">
+          <strong>The Single Most Important Idea</strong>
+          Your thoughts are not just private mental events — they are active forces that shape your reality. Every persistent thought is an instruction to the universe. Choose them consciously.
+        </div>
+      </div>
+      <div class="important-right reveal" style="transition-delay:.15s">
+        <div class="imp-point">
+          <div class="imp-dot"></div>
+          <div class="imp-text"><strong>What you focus on expands</strong>Focus on problems → more problems. Focus on solutions and possibilities → more of those. This isn't positive thinking as denial — it's redirecting attention as a practical strategy.</div>
+        </div>
+        <div class="imp-point">
+          <div class="imp-dot"></div>
+          <div class="imp-text"><strong>Emotion, not just thought, is the key</strong>Thinking the words "I am wealthy" while feeling desperate does nothing. The universe reads your emotional frequency, not your words. You must genuinely FEEL the state you want to attract.</div>
+        </div>
+        <div class="imp-point">
+          <div class="imp-dot"></div>
+          <div class="imp-text"><strong>Gratitude is the master key</strong>Of all the practices in the book, gratitude is described as the most universally powerful. It immediately shifts frequency from lack to abundance. Start every morning naming three things you're genuinely grateful for.</div>
+        </div>
+        <div class="imp-point">
+          <div class="imp-dot"></div>
+          <div class="imp-text"><strong>You must take inspired action</strong>The Secret is NOT about sitting passively and waiting. You ask, believe, and then ACT on the impulses, ideas, and opportunities that arise. The universe sends signals — you must follow them.</div>
+        </div>
+        <div class="imp-point">
+          <div class="imp-dot"></div>
+          <div class="imp-text"><strong>The "how" is not your job</strong>Don't worry about how your desire will manifest. That limits the universe's options. Your job is to be clear about the WHAT and committed to the feeling. The universe handles logistics.</div>
+        </div>
+        <div class="imp-point">
+          <div class="imp-dot"></div>
+          <div class="imp-text"><strong>The Secret works on what you believe is possible</strong>If you secretly don't believe something is possible for you, your deeper belief overrides your surface desire. The real work is expanding your belief in what you deserve and what's possible.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REALITY CHECK -->
+<section class="reality-section" id="reality">
+  <div class="wrap">
+    <p class="section-tag reveal">Balanced View</p>
+    <div class="reality-inner reveal">
+      <div>
+        <h2 class="reality-title">What The Secret<br><em>Gets Right</em><br>— and Where<br>to Be Careful</h2>
+        <p class="reality-body">The Secret is hugely popular for a reason — it contains real psychological wisdom. But it's also controversial. Here's a fair-minded view of what holds up and what to apply with caution.</p>
+        <p class="reality-body" style="font-style:italic;color:var(--gold-light)">Use what works. Question what doesn't.</p>
+      </div>
+      <div>
+        <div class="reality-grid">
+          <div class="reality-card">
+            <div class="rc-icon yes">✓</div>
+            <div class="rc-text"><strong>Mindset genuinely affects outcomes</strong>Psychology confirms that optimism, self-efficacy, and positive expectation measurably improve performance, relationships, and even health. This part of the book is well-supported.</div>
+          </div>
+          <div class="reality-card">
+            <div class="rc-icon yes">✓</div>
+            <div class="rc-text"><strong>Gratitude practice has real evidence</strong>Gratitude journaling is one of the most well-researched positive psychology interventions. It demonstrably improves wellbeing, reduces anxiety, and improves sleep.</div>
+          </div>
+          <div class="reality-card">
+            <div class="rc-icon yes">✓</div>
+            <div class="rc-text"><strong>Visualisation works in the right context</strong>Athletes and high performers use it effectively. It primes motivation and attention — you notice opportunities you'd otherwise miss.</div>
+          </div>
+          <div class="reality-card">
+            <div class="rc-icon no">!</div>
+            <div class="rc-text"><strong>Illness is not caused by "negative thinking"</strong>Blaming sick people for their own illness is harmful. The mind-body connection is real, but disease has biological causes. Please do not replace medical treatment with visualisation.</div>
+          </div>
+          <div class="reality-card">
+            <div class="rc-icon no">!</div>
+            <div class="rc-text"><strong>Systemic disadvantage is real</strong>Not everyone starts from the same position. The book doesn't acknowledge structural barriers — poverty, discrimination, and circumstance genuinely limit options in ways thought alone cannot dissolve.</div>
+          </div>
+          <div class="reality-card">
+            <div class="rc-icon yes">✓</div>
+            <div class="rc-text"><strong>Taking personal responsibility empowers</strong>Even if you can't control everything, believing you have agency and can influence outcomes is far more useful than learned helplessness. This aspect of the book is psychologically valid.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">✦ The Secret — Guide</span>
+  <span class="footer-note">Summary & analysis · Educational purposes only · Not affiliated with Rhonda Byrne or Beyond Words Publishing</span>
+  <div class="footer-links">
+    <a href="#chapters">Chapters</a>
+    <a href="#steps">3 Steps</a>
+    <a href="#usecases">Use Cases</a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.chapter-item,.uc-card,.quote-card,.concept-card,.step-card,.reality-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Orbit dot animation
+const dots=document.querySelectorAll('.orbit-dot');
+dots.forEach((d,i)=>{
+  const angle=(i/dots.length)*Math.PI*2;
+  const radii=[140,100,60];
+  const r=radii[i%3];
+  let a=angle;
+  const speed=[.003,.005,.004,.006][i];
+  function animate(){
+    a+=speed;
+    const cx=160+r*Math.cos(a);
+    const cy=160+r*Math.sin(a);
+    d.style.left=cx-4+'px';d.style.top=cy-4+'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+});
+</script>
+</body>
+</html>
